@@ -9,7 +9,7 @@
 :root{--navy:#1a2744;--navy2:#2e3f6e;--accent:#3b82f6;--accentL:#dbeafe;--bg:#f0f4f8;--sur:#fff;--bdr:#e2e8f0;--txt:#1e293b;--muted:#64748b}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
-header{background:var(--navy);color:#fff;padding:0 20px;height:54px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3);position:sticky}
+header{background:var(--navy);color:#fff;padding:0 20px;height:54px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,.3)}
 header h1{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
 .hdr-right{display:flex;align-items:center;gap:10px}
 #btn-settings{background:rgba(255,255,255,.15);border:none;color:#fff;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:12px}
@@ -24,40 +24,43 @@ header h1{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px
 #stats-center.loading{opacity:.4;font-style:italic}
 #stats-center select{background:rgba(255,255,255,.15);border:none;color:#fff;font-size:12px;padding:2px 6px;border-radius:4px;cursor:pointer;outline:none}
 #stats-center select option{background:var(--navy);color:#fff}
-
-
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-#tabbar{background:var(--navy2);display:flex;align-items:center;padding:0 16px;gap:2px;overflow-x:auto;scrollbar-width:none;min-height:44px}
-#tabbar::-webkit-scrollbar{display:none}
-.tab-item{display:flex;align-items:center;gap:6px;padding:10px 14px;font-size:13px;font-weight:500;color:#94a3b8;cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;border-radius:4px 4px 0 0;transition:all .15s;user-select:none}
-.tab-item:hover{color:#e2e8f0;background:rgba(255,255,255,.07)}
-.tab-item.active{color:#fff;border-bottom-color:var(--accent)}
-.tab-actions{display:flex;gap:3px;margin-left:2px}
-.tab-btn{font-size:10px;padding:1px 5px;border-radius:3px;border:none;background:rgba(255,255,255,.12);color:#cbd5e1;cursor:pointer;line-height:1.6}
-.tab-btn:hover{background:rgba(255,255,255,.25);color:#fff}
-.tab-right{margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0}
+
+/* ── Toolbar (was tabbar) ── */
+#toolbar{background:var(--navy2);display:flex;align-items:center;padding:0 16px;gap:8px;min-height:44px;flex-wrap:wrap}
+.toolbar-left{display:flex;align-items:center;gap:8px;flex:1;flex-wrap:wrap;padding:6px 0}
+.toolbar-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+/* Batch filter dropdown */
+#batch-filter-wrap{display:flex;align-items:center;gap:6px;font-size:12px;color:#cbd5e1}
+#batch-filter{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:12px;padding:5px 10px;border-radius:6px;cursor:pointer;outline:none;max-width:200px}
+#batch-filter option{background:var(--navy);color:#fff}
+
 #btn-archive-panel{background:rgba(255,255,255,.15);border:none;color:#fff;padding:7px 12px;border-radius:6px;font-size:12px;cursor:pointer}
 #btn-archive-panel:hover{background:rgba(255,255,255,.25)}
 #btn-new{padding:7px 14px;background:var(--accent);color:#fff;border:none;border-radius:6px;font-size:12px;cursor:pointer;font-weight:600;white-space:nowrap}
 #btn-new:hover{background:#2563eb}
-#archive-panel{display:none;position:fixed;right:16px;top:100px;background:#fff;border:1px solid var(--bdr);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.2);min-width:280px;z-index:9999;padding:14px}
+
+/* Archive panel */
+#archive-panel{display:none;position:fixed;right:16px;top:100px;background:#fff;border:1px solid var(--bdr);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.2);min-width:300px;max-width:380px;z-index:9999;padding:14px;max-height:60vh;overflow-y:auto}
 #archive-panel.open{display:block}
 #archive-panel h3{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
 .arch-item{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:7px;transition:background .15s;gap:8px}
 .arch-item:hover{background:var(--bg)}
 .arch-name{font-size:13px;font-weight:500;color:var(--txt)}
 .arch-meta{font-size:11px;color:var(--muted);margin-top:1px}
-.arch-btns{display:flex;gap:6px}
+.arch-btns{display:flex;gap:6px;flex-shrink:0}
 .arch-restore{padding:4px 10px;border:1.5px solid var(--accent);border-radius:6px;font-size:11px;color:var(--accent);cursor:pointer;background:#fff;font-weight:600}
 .arch-restore:hover{background:var(--accentL)}
 .arch-delete{padding:4px 8px;border:1.5px solid #fca5a5;border-radius:6px;font-size:11px;color:#ef4444;cursor:pointer;background:#fff;font-weight:600}
 .arch-delete:hover{background:#fef2f2}
-#filterbar{background:#fff;border-bottom:1px solid var(--bdr);padding:10px 20px;display:none;gap:8px;flex-wrap:wrap;align-items:center}
-#filterbar.show{display:flex}
+
+/* Filter bar */
+#filterbar{background:#fff;border-bottom:1px solid var(--bdr);padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .filter-label{font-size:12px;color:var(--muted);font-weight:600;margin-right:4px}
 .fbtn{padding:5px 12px;border:1.5px solid var(--bdr);border-radius:20px;font-size:12px;cursor:pointer;background:#fff;color:var(--txt);transition:all .15s;font-weight:500}
 .fbtn:hover{border-color:var(--accent);color:var(--accent)}
 .fbtn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
 main{padding:20px;max-width:1200px;margin:0 auto}
 #empty{text-align:center;padding:80px 20px;color:var(--muted)}
 #empty .ico{font-size:52px;margin-bottom:16px}
@@ -66,23 +69,30 @@ main{padding:20px;max-width:1200px;margin:0 auto}
 #loading{text-align:center;padding:60px 20px;color:var(--muted);display:none}
 #loading .spin{font-size:32px;animation:spin 1s linear infinite;display:inline-block;margin-bottom:12px}
 @keyframes spin{to{transform:rotate(360deg)}}
-#bview{display:none}
-.bheader{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px}
-.btitle{font-size:20px;font-weight:700;color:var(--navy)}
-.bmeta{font-size:13px;color:var(--muted);margin-top:3px}
-.batch-stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
-.bstat{background:var(--sur);border:1px solid var(--bdr);border-radius:10px;padding:10px 16px;min-width:100px}
-.bstat-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
-.bstat-val{font-size:22px;font-weight:700;margin-top:2px}
-.wh-group{margin-bottom:24px}
-.wh-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--navy);color:#fff;border-radius:10px 10px 0 0}
-.wh-name{font-size:14px;font-weight:700;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
-.wh-count{font-size:12px;opacity:.65;font-weight:400}
+
+/* ── Batch section header ── */
+.batch-section{margin-bottom:32px}
+.batch-section-header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:var(--navy2);border-radius:10px;margin-bottom:0;cursor:default}
+.batch-section-title{font-size:13px;font-weight:700;color:#fff;display:flex;align-items:center;gap:10px}
+.batch-section-meta{font-size:11px;color:rgba(255,255,255,.6);font-weight:400}
+.batch-section-stats{display:flex;align-items:center;gap:16px}
+.bss-stat{font-size:11px;color:rgba(255,255,255,.75)}
+.bss-stat strong{color:#fff;font-weight:700}
+.batch-prog-bar{width:100px;height:5px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden}
+.batch-prog-fill{height:100%;background:#22c55e;border-radius:3px;transition:width .4s}
+
+.wh-group{margin-bottom:0}
+.wh-header{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;background:var(--navy);color:#fff}
+.wh-header:first-of-type{}
+.wh-name{font-size:13px;font-weight:700;letter-spacing:.5px;display:flex;align-items:center;gap:8px}
+.wh-count{font-size:11px;opacity:.65;font-weight:400}
 .wh-prog{display:flex;align-items:center;gap:10px}
-.wh-prog-bar{width:120px;height:6px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden}
+.wh-prog-bar{width:100px;height:5px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden}
 .wh-prog-fill{height:100%;background:#22c55e;border-radius:3px;transition:width .4s}
 .wh-prog-txt{font-size:11px;opacity:.8}
-.wh-cards{border:1px solid var(--bdr);border-top:none;border-radius:0 0 10px 10px;overflow:hidden}
+.wh-cards{border:1px solid var(--bdr);border-top:none;border-radius:0;overflow:hidden}
+.wh-group:last-child .wh-cards{border-radius:0 0 10px 10px}
+
 .ccard{background:var(--sur);padding:16px 20px;border-bottom:1px solid var(--bdr);transition:background .15s}
 .ccard:last-child{border-bottom:none}
 .ccard.done-card{background:#f0fdf4}
@@ -117,6 +127,10 @@ main{padding:20px;max-width:1200px;margin:0 auto}
 .btn-next:disabled{opacity:.3;cursor:not-allowed}
 .btn-next.completed-btn{background:#16a34a}
 .upd-time{font-size:10px;color:var(--muted);margin-top:8px;text-align:right}
+.timeout-warn{font-size:11px;color:#ef4444;margin-top:6px;font-weight:600}
+.batch-label{font-size:10px;color:var(--muted);background:var(--bg);border:1px solid var(--bdr);border-radius:4px;padding:1px 6px;font-weight:600;margin-left:4px}
+
+/* Modals */
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center}
 .overlay.open{display:flex}
 .modal{background:#fff;border-radius:14px;padding:28px;width:480px;max-width:95vw;box-shadow:0 16px 50px rgba(0,0,0,.2)}
@@ -140,29 +154,44 @@ main{padding:20px;max-width:1200px;margin:0 auto}
 .steps-guide{background:var(--bg);border-radius:8px;padding:12px 14px;margin-bottom:14px;font-size:12px;line-height:1.9}
 .steps-guide strong{color:var(--navy)}
 .no-script-msg{background:#fff3cd;border:1px solid #ffc107;border-radius:8px;padding:10px 14px;font-size:12px;color:#856404;margin-bottom:14px}
+
+/* No-filter result */
+#no-results{display:none;text-align:center;padding:40px;color:var(--muted);font-size:14px}
+
 @media(max-width:700px){.ccard-top{grid-template-columns:1fr 1fr;gap:10px}.prog-section{flex-direction:column;align-items:stretch}.prog-actions{justify-content:center}.step-lbl{font-size:8px}}
 </style>
 </head>
 <body>
 <header>
   <h1><span>📦</span> Container Status WH1</h1>
-  <div id="stats-center" class="loading">Loading stats...</div><div class="hdr-right">
+  <div id="stats-center" class="loading">Loading stats...</div>
+  <div class="hdr-right">
     <button id="btn-settings">⚙️ Settings</button>
     <div id="sync-status"><div id="sync-dot"></div><span id="sync-lbl">Not configured</span></div>
   </div>
 </header>
-<div id="tabbar">
-  <div class="tab-right">
+
+<div id="toolbar">
+  <div class="toolbar-left">
+    <div id="batch-filter-wrap">
+      <span>Batch:</span>
+      <select id="batch-filter">
+        <option value="all">All Batches</option>
+      </select>
+    </div>
+  </div>
+  <div class="toolbar-right">
     <div style="position:relative">
       <button id="btn-archive-panel">📁 Archive</button>
       <div id="archive-panel">
-        <h3>Archived Batches</h3>
-        <div id="archive-list"><div style="color:#94a3b8;font-size:13px;padding:8px 0">No archived batches</div></div>
+        <h3>Archived Containers</h3>
+        <div id="archive-list"><div style="color:#94a3b8;font-size:13px;padding:8px 0">No archived containers</div></div>
       </div>
     </div>
     <button id="btn-new">＋ New Batch</button>
   </div>
 </div>
+
 <div id="filterbar">
   <span class="filter-label">Filter:</span>
   <button class="fbtn active" data-filter="all">All</button>
@@ -172,6 +201,7 @@ main{padding:20px;max-width:1200px;margin:0 auto}
   <button class="fbtn" data-filter="parts-y">Has Parts</button>
   <button class="fbtn" data-filter="parts-n">No Parts</button>
 </div>
+
 <main>
   <div id="loading"><div class="spin">⏳</div><p>Loading from Google Sheets...</p></div>
   <div id="empty" style="display:none">
@@ -180,7 +210,8 @@ main{padding:20px;max-width:1200px;margin:0 auto}
     <p>Upload a Container Schedule Excel to start tracking.</p>
     <button class="btn-p" id="btn-empty-upload">Upload Schedule</button>
   </div>
-  <div id="bview"></div>
+  <div id="no-results">No containers match this filter.</div>
+  <div id="allview"></div>
 </main>
 
 <!-- Upload Modal -->
@@ -224,12 +255,15 @@ main{padding:20px;max-width:1200px;margin:0 auto}
 <script>
 var SHEET_ID = '1VObiRGe-ccGesDQhUMZIhDKFoyc-u_LbJ2RoeeGpIEQ';
 var SCRIPT_URL = localStorage.getItem('ct_url') || '';
-var batches = [];
-var activeBatch = null;
+var batches = [];        // all non-archived batches (from Sheets)
+var archivedContainers = JSON.parse(localStorage.getItem('ct_archived_containers') || '[]');
+                         // [{containerNum, completedAt, batchName}]
 var pendingFile = null;
 var activeFilter = 'all';
-var lastWriteTime = 0; // timestamp of last local status change
-var WRITE_PROTECT_MS = 5000; // ignore Sheets data for 5s after a local write
+var activeBatchFilter = 'all'; // batch id or 'all'
+var lastWriteTime = 0;
+var WRITE_PROTECT_MS = 5000;
+var AUTO_ARCHIVE_HRS = 24; // archive container after this many hours in completed
 var IGNORE_WORDS = ['memphis','dallas','chicago','los angeles','new york','houston','atlanta','seattle','port','terminal'];
 var STATUSES = [
   {v:'arrived',   l:'Arrived'},
@@ -239,36 +273,18 @@ var STATUSES = [
   {v:'completed', l:'Completed'},
 ];
 
-
 // ── ETA formatter ──
 function formatETA(etaStr) {
   if (!etaStr) return '';
   var days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var d = null;
-
-  // Try MM/DD/YYYY
   var m1 = etaStr.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-  if (m1) {
-    d = new Date(parseInt(m1[3]), parseInt(m1[1])-1, parseInt(m1[2]));
-  }
-
-  // Try "Fri Jun 26 2026 ..." or any string parseable by Date
-  if (!d || isNaN(d.getTime())) {
-    var parsed = new Date(etaStr);
-    if (!isNaN(parsed.getTime())) d = parsed;
-  }
-
-  // Try M/D format like "6/26"
+  if (m1) d = new Date(parseInt(m1[3]), parseInt(m1[1])-1, parseInt(m1[2]));
+  if (!d || isNaN(d.getTime())) { var parsed = new Date(etaStr); if (!isNaN(parsed.getTime())) d = parsed; }
   var m2 = etaStr.match(/^(\d{1,2})\/(\d{1,2})$/);
-  if (m2) {
-    var year = new Date().getFullYear();
-    d = new Date(year, parseInt(m2[1])-1, parseInt(m2[2]));
-  }
-
-  if (d && !isNaN(d.getTime())) {
-    return months[d.getMonth()]+' '+d.getDate()+' ('+days[d.getDay()]+')';
-  }
+  if (m2) { var year = new Date().getFullYear(); d = new Date(year, parseInt(m2[1])-1, parseInt(m2[2])); }
+  if (d && !isNaN(d.getTime())) return months[d.getMonth()]+' '+d.getDate()+' ('+days[d.getDay()]+')';
   return etaStr;
 }
 
@@ -276,7 +292,6 @@ function formatImportedAt(str) {
   if (!str) return '';
   var d = new Date(str);
   if (isNaN(d.getTime())) return str;
-  // If it parsed as a valid date, format it nicely
   var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   return months[d.getMonth()]+' '+d.getDate()+', '+d.getFullYear();
 }
@@ -288,46 +303,44 @@ function formatUpdatedAt(str) {
   return d.toLocaleString('en-US',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
 }
 
-// ── Timeout config (minutes) ──
+function formatCompletedAt(str) {
+  if (!str) return '';
+  var d = new Date(str);
+  if (isNaN(d.getTime())) return str;
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return months[d.getMonth()]+' '+d.getDate()+' '+d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});
+}
+
+// ── Timeout config ──
 var TIMEOUT_MINS = { arrived:30, unloading:60, waiting:30, scanning:60 };
 var TIMEOUT_LABELS = { arrived:'Arrived', unloading:'Unloading', waiting:'Waiting', scanning:'Scanning' };
-var LOCK_MINS = 15; // lock Back button after this many minutes
+var LOCK_MINS = 15;
 
 function getMinutesElapsed(updatedAt) {
   if (!updatedAt) return 0;
-  try {
-    var d = new Date(updatedAt);
-    if (isNaN(d.getTime())) return 0;
-    return Math.max(0, Math.floor((new Date() - d) / 60000));
-  } catch(e) { return 0; }
+  try { var d = new Date(updatedAt); if (isNaN(d.getTime())) return 0; return Math.max(0, Math.floor((new Date()-d)/60000)); }
+  catch(e) { return 0; }
 }
-
-function isBackLocked(con) {
-  var mins = getMinutesElapsed(con.updatedAt);
-  return mins >= LOCK_MINS;
+function getHoursElapsed(updatedAt) {
+  if (!updatedAt) return 0;
+  try { var d = new Date(updatedAt); if (isNaN(d.getTime())) return 0; return (new Date()-d)/3600000; }
+  catch(e) { return 0; }
 }
-
+function isBackLocked(con) { return getMinutesElapsed(con.updatedAt) >= LOCK_MINS; }
 function getTimeoutInfo(con) {
-  var limit = TIMEOUT_MINS[con.status];
-  if (!limit) return null;
+  var limit = TIMEOUT_MINS[con.status]; if (!limit) return null;
   var mins = getMinutesElapsed(con.updatedAt);
-  if (mins >= limit) {
-    return { mins: mins, label: TIMEOUT_LABELS[con.status] };
-  }
+  if (mins >= limit) return { mins: mins, label: TIMEOUT_LABELS[con.status] };
   return null;
 }
 
-
-// ── Stats: load in background after page renders ──
+// ── Stats ──
 var statsMonth = new Date().getMonth() + 1;
 var statsYear = new Date().getFullYear();
-
 function loadStats(month, year) {
   if (!SCRIPT_URL) return;
-  month = month || statsMonth;
-  year = year || statsYear;
-  statsMonth = month;
-  statsYear = year;
+  month = month || statsMonth; year = year || statsYear;
+  statsMonth = month; statsYear = year;
   var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   fetch(SCRIPT_URL + '?action=getStats&month=' + month + '&year=' + year)
     .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
@@ -335,29 +348,248 @@ function loadStats(month, year) {
       if (!data || !data.ok) return;
       var el = document.getElementById('stats-center');
       el.className = '';
-      // Build month dropdown
-      var opts = months.map(function(m, i){
-        var val = i + 1;
-        return '<option value="'+val+'"'+(val===month?' selected':'')+'>'+m+'</option>';
-      }).join('');
-      el.innerHTML =
-        '<select id="stats-month-sel">'+opts+'</select>' +
-        '<span style="opacity:.6">'+year+':</span>' +
-        '<span class="stat-num">'+data.currentMonth+'</span>' +
-        '<span class="stat-div">|</span>' +
-        '<span>YTD '+year+':</span>' +
-        '<span class="stat-num">'+data.ytd+'</span>';
-      document.getElementById('stats-month-sel').addEventListener('change', function(){
-        loadStats(parseInt(this.value), statsYear);
-      });
+      var opts = months.map(function(m,i){ var val=i+1; return '<option value="'+val+'"'+(val===month?' selected':'')+'>'+m+'</option>'; }).join('');
+      el.innerHTML = '<select id="stats-month-sel">'+opts+'</select><span style="opacity:.6">'+year+':</span><span class="stat-num">'+data.currentMonth+'</span><span class="stat-div">|</span><span>YTD '+year+':</span><span class="stat-num">'+data.ytd+'</span>';
+      document.getElementById('stats-month-sel').addEventListener('change', function(){ loadStats(parseInt(this.value), statsYear); });
     })
-    .catch(function(){
-      document.getElementById('stats-center').innerHTML = '';
-    });
+    .catch(function(){ document.getElementById('stats-center').innerHTML = ''; });
 }
 
 function statusIndex(v){ return STATUSES.findIndex(function(s){ return s.v===v; }); }
 
+// ── Auto-archive check: containers completed for 24+ hrs ──
+function checkAutoArchive() {
+  var changed = false;
+  batches.forEach(function(batch) {
+    var toRemove = [];
+    batch.containers.forEach(function(c) {
+      if (c.status === 'completed' && c.updatedAt) {
+        if (getHoursElapsed(c.updatedAt) >= AUTO_ARCHIVE_HRS) {
+          // Move to archived containers list
+          var already = archivedContainers.find(function(a){ return a.containerNum === c.containerNum; });
+          if (!already) {
+            archivedContainers.push({ containerNum: c.containerNum, completedAt: c.updatedAt, batchName: batch.name });
+          }
+          toRemove.push(c.id);
+          changed = true;
+        }
+      }
+    });
+    if (toRemove.length > 0) {
+      batch.containers = batch.containers.filter(function(c){ return toRemove.indexOf(c.id) === -1; });
+    }
+  });
+  if (changed) {
+    saveArchivedContainers();
+    renderAll();
+    renderArchivePanel();
+  }
+}
+
+function saveArchivedContainers() {
+  try { localStorage.setItem('ct_archived_containers', JSON.stringify(archivedContainers)); } catch(e){}
+}
+
+// ── Render everything ──
+function renderAll() {
+  var allview = document.getElementById('allview');
+  // Flatten all containers from all non-archived batches
+  // Apply batch filter + status filter
+  var visibleBatches = batches.filter(function(b){ return !b.archived; });
+  if (activeBatchFilter !== 'all') {
+    visibleBatches = visibleBatches.filter(function(b){ return b.id === activeBatchFilter; });
+  }
+
+  // Collect all visible containers with batch reference
+  var allContainers = [];
+  visibleBatches.forEach(function(batch){
+    batch.containers.forEach(function(c){
+      allContainers.push({ con: c, batch: batch });
+    });
+  });
+
+  // Apply status filter
+  var filtered = allContainers.filter(function(item){
+    var c = item.con;
+    if (activeFilter==='all') return true;
+    if (activeFilter==='active') return c.status!=='pending'&&c.status!=='completed';
+    if (activeFilter==='pending') return c.status==='pending';
+    if (activeFilter==='done') return c.status==='completed';
+    if (activeFilter==='parts-y') return c.parts==='Y';
+    if (activeFilter==='parts-n') return c.parts!=='Y';
+    return true;
+  });
+
+  document.getElementById('loading').style.display = 'none';
+
+  if (visibleBatches.length === 0 && batches.filter(function(b){return !b.archived}).length === 0) {
+    document.getElementById('empty').style.display = 'block';
+    allview.innerHTML = '';
+    document.getElementById('no-results').style.display = 'none';
+    return;
+  }
+  document.getElementById('empty').style.display = 'none';
+
+  if (filtered.length === 0 && activeFilter !== 'all') {
+    allview.innerHTML = '';
+    document.getElementById('no-results').style.display = 'block';
+    return;
+  }
+  document.getElementById('no-results').style.display = 'none';
+
+  // Group by batch, then by warehouse
+  var html = '';
+  visibleBatches.forEach(function(batch){
+    var batchFiltered = filtered.filter(function(item){ return item.batch.id === batch.id; });
+    if (batchFiltered.length === 0) return;
+
+    var total = batch.containers.length;
+    var done = batch.containers.filter(function(c){ return c.status==='completed'; }).length;
+    var pct = total > 0 ? Math.round(done/total*100) : 0;
+
+    html += '<div class="batch-section" id="batch-'+batch.id+'">';
+    html += '<div class="batch-section-header">';
+    html += '<div class="batch-section-title">📋 '+escapeHtml(batch.name)+'<span class="batch-section-meta">Imported '+formatImportedAt(batch.importedAt)+'</span></div>';
+    html += '<div class="batch-section-stats">';
+    html += '<div class="bss-stat">In Progress: <strong>'+batch.containers.filter(function(c){return c.status!=='pending'&&c.status!=='completed';}).length+'</strong></div>';
+    html += '<div class="bss-stat">Done: <strong>'+done+'/'+total+'</strong></div>';
+    html += '<div class="batch-prog-bar"><div class="batch-prog-fill" style="width:'+pct+'%"></div></div>';
+    html += '</div></div>';
+
+    // Group by warehouse
+    var whGroups = {}, whOrder = [];
+    batchFiltered.forEach(function(item){
+      var wk = item.con.warehouse || 'Unknown';
+      if (!whGroups[wk]) { whGroups[wk] = []; whOrder.push(wk); }
+      whGroups[wk].push(item.con);
+    });
+
+    whOrder.forEach(function(wh){
+      var list = whGroups[wh];
+      var whDone = list.filter(function(c){ return c.status==='completed'; }).length;
+      var whPct = list.length > 0 ? Math.round(whDone/list.length*100) : 0;
+      html += '<div class="wh-group">';
+      html += '<div class="wh-header"><div class="wh-name">🏭 '+escapeHtml(wh.toUpperCase())+'<span class="wh-count"> · '+list.length+' containers</span></div>';
+      html += '<div class="wh-prog"><div class="wh-prog-bar"><div class="wh-prog-fill" style="width:'+whPct+'%"></div></div><span class="wh-prog-txt">'+whDone+'/'+list.length+' done</span></div></div>';
+      html += '<div class="wh-cards">';
+      list.forEach(function(c){ html += cardHTML(c, batch.id); });
+      html += '</div></div>';
+    });
+
+    html += '</div>'; // end batch-section
+  });
+
+  allview.innerHTML = html;
+
+  // Bind events
+  allview.querySelectorAll('.btn-arrive').forEach(function(btn){
+    btn.addEventListener('click', function(){ arriveContainer(this.dataset.batchid, this.dataset.id); });
+  });
+  allview.querySelectorAll('.btn-next').forEach(function(btn){
+    btn.addEventListener('click', function(){ stepContainer(this.dataset.batchid, this.dataset.id, 1); });
+  });
+  allview.querySelectorAll('.btn-prev').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      if (this.classList.contains('locked')) {
+        var clicks = parseInt(this.dataset.clicks||'0') + 1;
+        this.dataset.clicks = clicks;
+        if (clicks >= 20) { this.classList.remove('locked'); this.disabled = false; this.dataset.clicks = '0'; stepContainer(this.dataset.batchid, this.dataset.id, -1); }
+        return;
+      }
+      stepContainer(this.dataset.batchid, this.dataset.id, -1);
+    });
+  });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function cardHTML(c, batchId) {
+  var si = statusIndex(c.status), isPending = c.status==='pending', isCompleted = c.status==='completed';
+  var partsHTML = c.parts==='Y' ? '<span class="parts-y">Y</span>' : '<span class="parts-n">N</span>';
+  var topHTML = '<div class="ccard-top">'+
+    '<div><div class="flbl">Container #</div><div class="fval cnum" style="'+(c.validFormat===false?'color:#ef4444':'')+'">'+escapeHtml(c.containerNum)+(c.validFormat===false?' ⚠️':'')+'</div></div>'+
+    '<div><div class="flbl">Product</div><div class="fval">'+escapeHtml(c.product)+'</div></div>'+
+    '<div><div class="flbl">PO #</div><div class="fval">'+escapeHtml(c.po)+'</div></div>'+
+    '<div><div class="flbl">ETA (MEM)</div><div class="fval eta">'+formatETA(c.eta)+'</div></div>'+
+    '<div><div class="flbl">Parts</div><div class="fval">'+partsHTML+'</div></div>'+
+  '</div>';
+  var bodyHTML = '';
+  if (isPending) {
+    bodyHTML = '<div class="pending-row"><button class="btn-arrive" data-id="'+c.id+'" data-batchid="'+batchId+'">Arrived →</button><span class="pending-label">Not yet arrived</span></div>';
+  } else {
+    var timeoutInfo = getTimeoutInfo(c);
+    var locked = isBackLocked(c);
+    var stepsHTML = '<div class="prog-steps">';
+    STATUSES.forEach(function(s,i){
+      var isCurrentTimeout = i===si && timeoutInfo;
+      var cls = 'prog-step'+(i<si?' done-step':i===si?' current-step':'');
+      var dotStyle = '', lblStyle = '';
+      if (isCurrentTimeout) {
+        dotStyle = ' style="border-color:#ef4444!important;color:#ef4444!important;background:#fff1f2!important;box-shadow:0 0 0 4px rgba(239,68,68,.3)!important"';
+        lblStyle = ' style="color:#ef4444;font-weight:700"';
+      }
+      stepsHTML += '<div class="'+cls+'"><div class="step-dot"'+dotStyle+'>'+(i<si?'✓':(i+1))+'</div><div class="step-lbl"'+lblStyle+'>'+s.l+'</div></div>';
+    });
+    stepsHTML += '</div>';
+    var nextLbl = isCompleted?'✓ Done':(si===STATUSES.length-2?'✓ Complete':'Next →');
+    var nextCls = isCompleted?'btn-next completed-btn':'btn-next';
+    var prevCls = 'btn-prev'+(locked?' locked':'');
+    bodyHTML = '<div class="prog-section">'+stepsHTML+
+      '<div class="prog-actions">'+
+        '<button class="'+prevCls+'" data-id="'+c.id+'" data-batchid="'+batchId+'" data-clicks="0"'+(!locked&&si<0?' disabled':'')+'>← Back</button>'+
+        '<button class="'+nextCls+'" data-id="'+c.id+'" data-batchid="'+batchId+'"'+(isCompleted?' disabled':'')+'>'+nextLbl+'</button>'+
+      '</div></div>';
+    if (timeoutInfo) bodyHTML += '<div class="timeout-warn">⚠️ '+timeoutInfo.label+' for '+timeoutInfo.mins+' mins — please follow up</div>';
+  }
+  return '<div class="ccard'+(isCompleted?' done-card':'')+'" id="card-'+c.id+'">'+topHTML+bodyHTML+(c.updatedAt?'<div class="upd-time">Updated '+formatUpdatedAt(c.updatedAt)+'</div>':'')+'</div>';
+}
+
+function renderArchivePanel() {
+  var archList = document.getElementById('archive-list');
+  if (archivedContainers.length === 0) {
+    archList.innerHTML = '<div style="color:#94a3b8;font-size:13px;padding:8px 0">No archived containers</div>';
+    return;
+  }
+  // Show newest first
+  var sorted = archivedContainers.slice().sort(function(a,b){ return new Date(b.completedAt)-new Date(a.completedAt); });
+  archList.innerHTML = sorted.map(function(a, idx){
+    return '<div class="arch-item">'+
+      '<div><div class="arch-name">'+escapeHtml(a.containerNum)+'</div><div class="arch-meta">'+formatCompletedAt(a.completedAt)+(a.batchName?' · '+escapeHtml(a.batchName):'')+'</div></div>'+
+      '<div class="arch-btns"><button class="arch-delete" data-idx="'+idx+'">✕</button></div>'+
+    '</div>';
+  }).join('');
+  archList.querySelectorAll('.arch-delete').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var i = parseInt(this.dataset.idx);
+      var sorted2 = archivedContainers.slice().sort(function(a,b){ return new Date(b.completedAt)-new Date(a.completedAt); });
+      var toRemove = sorted2[i];
+      archivedContainers = archivedContainers.filter(function(a){ return !(a.containerNum===toRemove.containerNum&&a.completedAt===toRemove.completedAt); });
+      saveArchivedContainers();
+      renderArchivePanel();
+    });
+  });
+}
+
+function updateBatchFilterDropdown() {
+  var sel = document.getElementById('batch-filter');
+  var prev = sel.value;
+  sel.innerHTML = '<option value="all">All Batches</option>';
+  var active = batches.filter(function(b){ return !b.archived; });
+  active.forEach(function(b){
+    var opt = document.createElement('option');
+    opt.value = b.id;
+    opt.textContent = b.name;
+    sel.appendChild(opt);
+  });
+  // Restore previous selection if still valid
+  if (prev && Array.from(sel.options).some(function(o){ return o.value===prev; })) sel.value = prev;
+  else sel.value = 'all';
+  activeBatchFilter = sel.value;
+}
+
+// ── Init ──
 function init() {
   if (SCRIPT_URL) {
     document.getElementById('script-url').value = SCRIPT_URL;
@@ -387,10 +619,14 @@ function init() {
       activeFilter = this.dataset.filter;
       document.querySelectorAll('.fbtn').forEach(function(b){ b.classList.remove('active'); });
       this.classList.add('active');
-      var batch = batches.find(function(b){ return b.id===activeBatch; });
-      if (batch) renderBatch(batch);
+      renderAll();
     });
   });
+  document.getElementById('batch-filter').addEventListener('change', function(){
+    activeBatchFilter = this.value;
+    renderAll();
+  });
+  renderArchivePanel();
 }
 
 function openModal(id){ document.getElementById(id).classList.add('open'); }
@@ -406,9 +642,7 @@ function loadAllFromSheets() {
   if (!SCRIPT_URL) return;
   document.getElementById('loading').style.display = 'block';
   document.getElementById('empty').style.display = 'none';
-  document.getElementById('bview').style.display = 'none';
   setSync('busy', 'Loading...');
-
   fetch(SCRIPT_URL + '?action=getAllBatches')
     .then(function(r){ return r.ok ? r.json() : Promise.reject('fetch failed'); })
     .then(function(data){
@@ -416,60 +650,54 @@ function loadAllFromSheets() {
       if (data && data.ok && data.batches) {
         batches = data.batches;
         setSync('ok','Synced');
-        renderTabs();
+        updateBatchFilterDropdown();
+        checkAutoArchive();
+        renderAll();
         setTimeout(loadStats, 500);
-        var active = batches.filter(function(b){ return !b.archived; });
-        if (active.length > 0) showBatch(active[active.length-1].id);
-        else document.getElementById('empty').style.display = 'block';
       } else {
         setSync('err','Load error');
         document.getElementById('empty').style.display = 'block';
       }
     })
-    .catch(function(err){
+    .catch(function(){
       document.getElementById('loading').style.display = 'none';
       setSync('err','Load failed');
       document.getElementById('empty').style.display = 'block';
     });
 }
 
-// ── Auto-refresh current batch every 15s via CSV ──
-function refreshCurrentBatch() {
-  if (!SHEET_ID || !activeBatch) return;
-  var bid = activeBatch;
-  var batch_obj = batches.find(function(b){ return b.id===bid; });
-  var sheetRef = (batch_obj && batch_obj.sheetName) ? batch_obj.sheetName : bid;
-  var url = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(sheetRef);
-  // Skip refresh if we just wrote locally (give Sheets time to catch up)
+// ── Refresh all active batch statuses from CSV ──
+function refreshAllFromSheets() {
+  if (!SHEET_ID || !SCRIPT_URL) return;
   if (Date.now() - lastWriteTime < WRITE_PROTECT_MS) return;
-
-  fetch(url)
-    .then(function(r){ return r.ok ? r.text() : Promise.reject('not found'); })
-    .then(function(csv){
-      var rows = parseCSV(csv);
-      var batch = batches.find(function(b){ return b.id===bid; });
-      if (!batch || rows.length < 3) return;
-      var changed = false;
-      for (var i = 2; i < rows.length; i++) {
-        var r = rows[i];
-        var id = r[0] ? r[0].trim() : null;
-        var status = r[7] ? r[7].trim() : null;
-        var upd = r[8] ? r[8].trim() : '';
-        if (!id || !status) continue;
-        var con = batch.containers.find(function(c){ return c.id===id; });
-        if (con && con.status !== status) {
-          // Only overwrite if remote is newer than local
-          var localTime = con.updatedAt ? new Date(con.updatedAt).getTime() : 0;
-          var remoteTime = upd ? new Date(upd).getTime() : 0;
-          if (remoteTime >= localTime) {
-            con.status=status; con.updatedAt=upd; changed=true;
+  var activeBatches = batches.filter(function(b){ return !b.archived; });
+  activeBatches.forEach(function(batch){
+    var sheetRef = batch.sheetName || batch.name || batch.id;
+    var url = 'https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:csv&sheet='+encodeURIComponent(sheetRef);
+    fetch(url)
+      .then(function(r){ return r.ok ? r.text() : Promise.reject(); })
+      .then(function(csv){
+        var rows = parseCSV(csv);
+        if (rows.length < 3) return;
+        var changed = false;
+        for (var i = 2; i < rows.length; i++) {
+          var r = rows[i];
+          var id = r[0] ? r[0].trim() : null;
+          var status = r[7] ? r[7].trim() : null;
+          var upd = r[8] ? r[8].trim() : '';
+          if (!id || !status) continue;
+          var con = batch.containers.find(function(c){ return c.id===id; });
+          if (con && con.status !== status) {
+            var localTime = con.updatedAt ? new Date(con.updatedAt).getTime() : 0;
+            var remoteTime = upd ? new Date(upd).getTime() : 0;
+            if (remoteTime >= localTime) { con.status=status; con.updatedAt=upd; changed=true; }
           }
         }
-      }
-      if (changed) renderBatch(batch);
-      setSync('ok','Synced '+new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}));
-    })
-    .catch(function(){ /* silent fail */ });
+        if (changed) { checkAutoArchive(); renderAll(); }
+        setSync('ok','Synced '+new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}));
+      })
+      .catch(function(){});
+  });
 }
 
 function parseCSV(text) {
@@ -487,293 +715,65 @@ function parseCSV(text) {
   }
   return rows;
 }
-// Refresh status from Sheets every 15s
-// Refresh from Sheets every 15s
-setInterval(function(){
-  refreshCurrentBatch();
-}, 15000);
 
-// Re-render every 15s to update timeout warnings
-setInterval(function(){
-  if (activeBatch) {
-    var batch = batches.find(function(b){ return b.id===activeBatch; });
-    if (batch) renderBatch(batch);
-  }
-}, 15000);
-
-// Sync archive/batch list every 15s so all devices reflect admin changes
-setInterval(function(){
+// ── 15s intervals ──
+setInterval(function(){ refreshAllFromSheets(); }, 15000);
+setInterval(function(){ renderAll(); }, 15000); // re-render for timeout warnings
+setInterval(function(){  // sync batch list from other devices
   if (!SCRIPT_URL) return;
   fetch(SCRIPT_URL + '?action=getAllBatches')
     .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
     .then(function(data){
       if (!data || !data.ok || !data.batches) return;
-      // Skip if we just wrote locally
       if (Date.now() - lastWriteTime < WRITE_PROTECT_MS) return;
-      var prevActive = activeBatch;
-      var hadNewOrRestored = false;
-
+      var changed = false;
       data.batches.forEach(function(remote){
         var local = batches.find(function(b){ return b.id===remote.id; });
         if (local) {
-          // Detect restore: was archived, now not
-          if (local.archived && !remote.archived) {
-            hadNewOrRestored = true;
-          }
           local.archived = remote.archived;
-          // Sync container statuses too
           remote.containers.forEach(function(rc){
             var lc = local.containers.find(function(c){ return c.id===rc.id; });
-            if (lc && lc.status !== rc.status) {
-              lc.status = rc.status;
-              lc.updatedAt = rc.updatedAt;
-            }
+            if (lc && lc.status !== rc.status) { lc.status=rc.status; lc.updatedAt=rc.updatedAt; changed=true; }
           });
         } else {
-          // New batch from another device
-          batches.push(remote);
-          hadNewOrRestored = true;
+          batches.push(remote); changed=true;
         }
       });
-
-      renderTabs();
-
-      // If current batch was archived, switch to next available
-      var cur = batches.find(function(b){ return b.id===prevActive; });
-      if (cur && cur.archived) {
-        var next = batches.slice().reverse().find(function(b){ return !b.archived; });
-        if (next) showBatch(next.id);
-        else {
-          document.getElementById('bview').style.display='none';
-          document.getElementById('filterbar').classList.remove('show');
-          document.getElementById('empty').style.display='block';
-          activeBatch = null;
-        }
-      } else if (!prevActive && hadNewOrRestored) {
-        // Was on empty screen, new/restored batch appeared - auto show it
-        var next = batches.slice().reverse().find(function(b){ return !b.archived; });
-        if (next) showBatch(next.id);
-      } else if (hadNewOrRestored && !activeBatch) {
-        var next = batches.slice().reverse().find(function(b){ return !b.archived; });
-        if (next) showBatch(next.id);
-      } else if (hadNewOrRestored) {
-        // Already viewing something, just refresh tabs - don't interrupt
-      }
-      // Re-render current batch if it's still active
-      if (activeBatch && activeBatch === prevActive) {
-        var batch = batches.find(function(b){ return b.id===activeBatch; });
-        if (batch) renderBatch(batch);
-      }
+      if (changed) { updateBatchFilterDropdown(); checkAutoArchive(); renderAll(); }
     })
     .catch(function(){});
 }, 15000);
 
-// Re-render every 15s to update timeout warnings
-setInterval(function(){
-  if (activeBatch) {
-    var batch = batches.find(function(b){ return b.id===activeBatch; });
-    if (batch) renderBatch(batch);
-  }
-}, 15000);
-
-
-
-// ── Tabs ──
-function renderTabs() {
-  var bar = document.getElementById('tabbar');
-  bar.querySelectorAll('.tab-item').forEach(function(t){ t.remove(); });
-  var archList = document.getElementById('archive-list');
-  archList.innerHTML = '';
-  var hasArch = false;
-  var tabRight = document.querySelector('.tab-right');
-
-  batches.forEach(function(b){
-    if (b.archived) {
-      hasArch = true;
-      var item = document.createElement('div');
-      item.className = 'arch-item';
-      item.innerHTML = '<div><div class="arch-name">'+b.name+'</div><div class="arch-meta">'+b.importedAt+' · '+b.containers.length+' containers</div></div>'+
-        '<div class="arch-btns">'+
-        '<button class="arch-restore">Restore</button>'+
-        '<button class="arch-delete">✕</button>'+
-        '</div>';
-      item.querySelector('.arch-restore').addEventListener('click', function(){
-        b.archived = false;
-        sheetsPost({action:'archiveBatch', batchId:b.id, archived:false});
-        renderTabs();
-        document.getElementById('archive-panel').classList.remove('open');
-        showBatch(b.id);
-      });
-      item.querySelector('.arch-delete').addEventListener('click', function(){
-        if (!confirm('Remove "'+b.name+'" from UI? Data stays in Google Sheets.')) return;
-        batches = batches.filter(function(x){ return x.id!==b.id; });
-        renderTabs();
-      });
-      archList.appendChild(item);
-      return;
-    }
-    var t = document.createElement('div');
-    t.className = 'tab-item'+(b.id===activeBatch?' active':'');
-    var nameSpan = document.createElement('span');
-    nameSpan.textContent = b.name;
-    t.appendChild(nameSpan);
-    var actions = document.createElement('div');
-    actions.className = 'tab-actions';
-    var archBtn = document.createElement('button');
-    archBtn.className = 'tab-btn';
-    archBtn.textContent = '📁';
-    archBtn.title = 'Archive';
-    archBtn.addEventListener('click', function(e){
-      e.stopPropagation();
-      b.archived = true;
-      sheetsPost({action:'archiveBatch', batchId:b.id, archived:true});
-      renderTabs();
-      if (b.id===activeBatch) {
-        var next = batches.slice().reverse().find(function(x){ return !x.archived; });
-        if (next) showBatch(next.id);
-        else { document.getElementById('bview').style.display='none'; document.getElementById('filterbar').classList.remove('show'); document.getElementById('empty').style.display='block'; }
-      }
-    });
-    actions.appendChild(archBtn);
-    t.appendChild(actions);
-    t.addEventListener('click', function(e){ if(e.target.closest('.tab-actions')) return; showBatch(b.id); });
-    bar.insertBefore(t, tabRight);
-  });
-  if (!hasArch) archList.innerHTML = '<div style="color:#94a3b8;font-size:13px;padding:8px 0">No archived batches</div>';
-}
-
-function showBatch(id) {
-  activeBatch = id;
-  var batch = batches.find(function(b){ return b.id===id; });
+// ── Container actions ──
+function arriveContainer(batchId, cid) {
+  var batch = batches.find(function(b){ return b.id===batchId; });
   if (!batch) return;
-  document.getElementById('empty').style.display = 'none';
-  document.getElementById('bview').style.display = 'block';
-  document.getElementById('filterbar').classList.add('show');
-  renderTabs();
-  renderBatch(batch);
-}
-
-function renderBatch(batch) {
-  var filtered = batch.containers.filter(function(c){
-    if (activeFilter==='all') return true;
-    if (activeFilter==='active') return c.status!=='pending'&&c.status!=='completed';
-    if (activeFilter==='pending') return c.status==='pending';
-    if (activeFilter==='done') return c.status==='completed';
-    if (activeFilter==='parts-y') return c.parts==='Y';
-    if (activeFilter==='parts-n') return c.parts!=='Y';
-    return true;
-  });
-  var total=batch.containers.length, done=batch.containers.filter(function(c){ return c.status==='completed'; }).length;
-  var inprog=batch.containers.filter(function(c){ return c.status!=='pending'&&c.status!=='completed'; }).length;
-  var whGroups={}, whOrder=[];
-  filtered.forEach(function(c){ var wk=c.warehouse||'Unknown'; if(!whGroups[wk]){ whGroups[wk]=[]; whOrder.push(wk); } whGroups[wk].push(c); });
-
-  var html='<div class="bheader"><div><div class="btitle">'+batch.name+'</div><div class="bmeta">Imported '+batch.importedAt+' · '+total+' containers</div></div></div>';
-  html+='<div class="batch-stats">';
-  html+='<div class="bstat"><div class="bstat-lbl">Total</div><div class="bstat-val">'+total+'</div></div>';
-  html+='<div class="bstat"><div class="bstat-lbl">In Progress</div><div class="bstat-val" style="color:#f59e0b">'+inprog+'</div></div>';
-  html+='<div class="bstat"><div class="bstat-lbl">Completed</div><div class="bstat-val" style="color:#16a34a">'+done+'</div></div>';
-  html+='<div class="bstat"><div class="bstat-lbl">Remaining</div><div class="bstat-val" style="color:#64748b">'+(total-done)+'</div></div>';
-  html+='</div>';
-  if (filtered.length===0) html+='<div style="text-align:center;padding:40px;color:var(--muted);font-size:14px">No containers match this filter.</div>';
-  whOrder.forEach(function(wh){
-    var list=whGroups[wh], whDone=list.filter(function(c){ return c.status==='completed'; }).length;
-    var pct=list.length>0?Math.round(whDone/list.length*100):0;
-    html+='<div class="wh-group"><div class="wh-header"><div class="wh-name">🏭 '+wh.toUpperCase()+'<span class="wh-count"> · '+list.length+' containers</span></div>';
-    html+='<div class="wh-prog"><div class="wh-prog-bar"><div class="wh-prog-fill" style="width:'+pct+'%"></div></div><span class="wh-prog-txt">'+whDone+'/'+list.length+' done</span></div></div>';
-    html+='<div class="wh-cards">';
-    list.forEach(function(c){ html+=cardHTML(c); });
-    html+='</div></div>';
-  });
-  document.getElementById('bview').innerHTML = html;
-  document.querySelectorAll('.btn-arrive').forEach(function(btn){ btn.addEventListener('click', function(){ arriveContainer(this.dataset.id); }); });
-  document.querySelectorAll('.btn-next').forEach(function(btn){ btn.addEventListener('click', function(){ stepContainer(this.dataset.id,1); }); });
-  document.querySelectorAll('.btn-prev').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      if (this.classList.contains('locked')) {
-        // Secret: 20 clicks unlocks
-        var clicks = parseInt(this.dataset.clicks||'0') + 1;
-        this.dataset.clicks = clicks;
-        if (clicks >= 20) {
-          this.classList.remove('locked');
-          this.disabled = false;
-          this.dataset.clicks = '0';
-          stepContainer(this.dataset.id, -1);
-        }
-        return;
-      }
-      stepContainer(this.dataset.id, -1);
-    });
-  });
-}
-
-function cardHTML(c) {
-  var si=statusIndex(c.status), isPending=c.status==='pending', isCompleted=c.status==='completed';
-  var partsHTML=c.parts==='Y'?'<span class="parts-y">Y</span>':'<span class="parts-n">N</span>';
-  var topHTML='<div class="ccard-top">'+
-    '<div><div class="flbl">Container #</div><div class="fval cnum" style="'+(c.validFormat===false?'color:#ef4444':'')+'">'+c.containerNum+(c.validFormat===false?' ⚠️':'')+'</div></div>'+
-    '<div><div class="flbl">Product</div><div class="fval">'+c.product+'</div></div>'+
-    '<div><div class="flbl">PO #</div><div class="fval">'+c.po+'</div></div>'+
-    '<div><div class="flbl">ETA (MEM)</div><div class="fval eta">'+formatETA(c.eta)+'</div></div>'+
-    '<div><div class="flbl">Parts</div><div class="fval">'+partsHTML+'</div></div>'+
-  '</div>';
-  var bodyHTML='';
-  if (isPending) {
-    bodyHTML='<div class="pending-row"><button class="btn-arrive" data-id="'+c.id+'">Arrived →</button><span class="pending-label">Not yet arrived</span></div>';
-  } else {
-    var timeoutInfo = getTimeoutInfo(c);
-    var locked = isBackLocked(c);
-    var stepsHTML='<div class="prog-steps">';
-    STATUSES.forEach(function(s,i){
-      var isCurrentTimeout = i===si && timeoutInfo;
-      var cls='prog-step'+(i<si?' done-step':i===si?' current-step':'');
-      var dotStyle='', lblStyle='';
-      if (isCurrentTimeout) {
-        dotStyle=' style="border-color:#ef4444!important;color:#ef4444!important;background:#fff1f2!important;box-shadow:0 0 0 4px rgba(239,68,68,.3)!important"';
-        lblStyle=' style="color:#ef4444;font-weight:700"';
-      }
-      stepsHTML+='<div class="'+cls+'"><div class="step-dot"'+dotStyle+'>'+(i<si?'✓':(i+1))+'</div><div class="step-lbl"'+lblStyle+'>'+s.l+'</div></div>';
-    });
-    stepsHTML+='</div>';
-    var nextLbl=isCompleted?'✓ Done':(si===STATUSES.length-2?'✓ Complete':'Next →');
-    var nextCls=isCompleted?'btn-next completed-btn':'btn-next';
-    var prevCls='btn-prev'+(locked?' locked':'');
-    // Note: don't use disabled for locked - it prevents click events needed for secret unlock
-    bodyHTML='<div class="prog-section">'+stepsHTML+
-      '<div class="prog-actions">'+
-        '<button class="'+prevCls+'" data-id="'+c.id+'" data-clicks="0"'+(!locked&&si<0?' disabled':'')+'>← Back</button>'+
-        '<button class="'+nextCls+'" data-id="'+c.id+'"'+(isCompleted?' disabled':'')+'>'+nextLbl+'</button>'+
-      '</div></div>';
-    if (timeoutInfo) {
-      bodyHTML += '<div class="timeout-warn">⚠️ '+timeoutInfo.label+' for '+timeoutInfo.mins+' mins — please follow up</div>';
-    }
-  }
-  return '<div class="ccard'+(isCompleted?' done-card':'')+'" id="card-'+c.id+'">'+topHTML+bodyHTML+(c.updatedAt?'<div class="upd-time">Updated '+formatUpdatedAt(c.updatedAt)+'</div>':'')+'</div>';
-}
-
-function arriveContainer(cid) {
-  var batch=batches.find(function(b){ return b.id===activeBatch; });
-  var con=batch.containers.find(function(c){ return c.id===cid; });
-  var now=new Date().toISOString();
+  var con = batch.containers.find(function(c){ return c.id===cid; });
+  if (!con) return;
+  var now = new Date().toISOString();
   con.status='arrived'; con.updatedAt=now;
   lastWriteTime = Date.now();
-  sheetsPost({action:'updateStatus',batchId:activeBatch,containerId:cid,status:'arrived',updatedAt:now});
-  renderBatch(batch);
+  sheetsPost({action:'updateStatus',batchId:batchId,containerId:cid,status:'arrived',updatedAt:now});
+  renderAll();
 }
 
-function stepContainer(cid,dir) {
-  var batch=batches.find(function(b){ return b.id===activeBatch; });
-  var con=batch.containers.find(function(c){ return c.id===cid; });
-  var si=statusIndex(con.status);
+function stepContainer(batchId, cid, dir) {
+  var batch = batches.find(function(b){ return b.id===batchId; });
+  if (!batch) return;
+  var con = batch.containers.find(function(c){ return c.id===cid; });
+  if (!con) return;
+  var si = statusIndex(con.status);
   if (si===0&&dir===-1){ con.status='pending'; }
   else { var newSi=Math.max(0,Math.min(STATUSES.length-1,si+dir)); if(newSi===si) return; con.status=STATUSES[newSi].v; }
-  var now=new Date().toISOString();
+  var now = new Date().toISOString();
   con.updatedAt=now;
   lastWriteTime = Date.now();
-  sheetsPost({action:'updateStatus',batchId:activeBatch,containerId:cid,status:con.status,updatedAt:now});
-  renderBatch(batch);
+  sheetsPost({action:'updateStatus',batchId:batchId,containerId:cid,status:con.status,updatedAt:now});
+  checkAutoArchive();
+  renderAll();
 }
 
+// ── Upload ──
 function openUpload() {
   pendingFile=null;
   document.getElementById('btn-import').disabled=true;
@@ -781,8 +781,7 @@ function openUpload() {
   document.getElementById('fileinput').value='';
   var d=new Date();
   var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  var defaultName=months[d.getMonth()]+' '+d.getDate()+' '+d.getFullYear();
-  document.getElementById('bname').value=defaultName;
+  document.getElementById('bname').value=months[d.getMonth()]+' '+d.getDate()+' '+d.getFullYear();
   openModal('upload-modal');
 }
 function processFile(file){ pendingFile=file; document.getElementById('btn-import').disabled=false; document.getElementById('dropzone').innerHTML='<div class="di">✅</div><p><strong>'+file.name+'</strong></p><p style="font-size:11px;margin-top:4px">Ready to import</p>'; }
@@ -796,69 +795,86 @@ function importBatch() {
     var containers=[];
     wb.SheetNames.forEach(function(sn){
       var ws=wb.Sheets[sn];
-      // Use raw:true for everything to avoid date misparse, handle dates manually
       var rawRows=XLSX.utils.sheet_to_json(ws,{header:1,defval:null,raw:true});
       var currentWarehouse=null, headerPassed=false;
       rawRows.forEach(function(rawRow){
         var nonNull=rawRow.filter(function(v){ return v!==null&&v!==undefined&&String(v).trim()!==''; });
         if (nonNull.length===0) return;
-        // Detect header row by checking for string containing 'container'
         var strVals=nonNull.filter(function(v){ return typeof v==='string'; });
         var rowStr=strVals.join(' ').toLowerCase();
         if (rowStr.indexOf('container')>-1&&rowStr.indexOf('eta')>-1){ headerPassed=true; return; }
-        // Detect warehouse name: single non-null, non-date, non-number string value
         if (nonNull.length===1){
           var v=nonNull[0];
           if (typeof v==='string'){
             var isIgnored=IGNORE_WORDS.some(function(iw){ return v.toLowerCase().indexOf(iw)>-1; });
             if (!isIgnored){ currentWarehouse=v.trim(); return; }
           }
-          return; // single number or date = skip
+          return;
         }
         if (!headerPassed||!currentWarehouse) return;
-        // Container# is at index 3
         var containerNum=rawRow[3]?String(rawRow[3]).trim():null;
         if (!containerNum) return;
-        // Validate format: 4 letters + 7 digits = standard; flag if wrong
-        var validFormat = /^[A-Z]{4}\d{7}$/.test(containerNum);
-        // Always show - never skip, just flag invalid format in red
-        // ETA at index 1 - may be Excel serial number or Date
+        var validFormat=/^[A-Z]{4}\d{7}$/.test(containerNum);
         var eta='';
         var rawEta=rawRow[1];
-        if (rawEta instanceof Date){
-          eta=(rawEta.getMonth()+1).toString().padStart(2,'0')+'/'+(rawEta.getDate()).toString().padStart(2,'0')+'/'+rawEta.getFullYear();
-        } else if (typeof rawEta==='number'){
-          // Excel date serial to JS date
-          var d=new Date(Math.round((rawEta-25569)*86400000));
-          eta=(d.getUTCMonth()+1).toString().padStart(2,'0')+'/'+(d.getUTCDate()).toString().padStart(2,'0')+'/'+d.getUTCFullYear();
-        } else if (rawEta){ eta=String(rawEta); }
-        // Product at index 5
+        if (rawEta instanceof Date){ eta=(rawEta.getMonth()+1).toString().padStart(2,'0')+'/'+(rawEta.getDate()).toString().padStart(2,'0')+'/'+rawEta.getFullYear(); }
+        else if (typeof rawEta==='number'){ var dd=new Date(Math.round((rawEta-25569)*86400000)); eta=(dd.getUTCMonth()+1).toString().padStart(2,'0')+'/'+(dd.getUTCDate()).toString().padStart(2,'0')+'/'+dd.getUTCFullYear(); }
+        else if (rawEta){ eta=String(rawEta); }
         var product=rawRow[5]?String(rawRow[5]).trim():'';
-        // Parts at index 7 - must be Y or N string
         var rawParts=rawRow[7];
         var parts='N';
         if (typeof rawParts==='string'&&rawParts.trim().toUpperCase()==='Y') parts='Y';
-        // PO# at index 9 - force to integer string
         var po='';
         var rawPo=rawRow[9];
-        if (rawPo!==null&&rawPo!==undefined){
-          if (typeof rawPo==='number') po=String(Math.round(rawPo));
-          else if (typeof rawPo==='string') po=rawPo.replace(/\.0$/,'').trim();
-        }
+        if (rawPo!==null&&rawPo!==undefined){ if(typeof rawPo==='number') po=String(Math.round(rawPo)); else if(typeof rawPo==='string') po=rawPo.replace(/\.0$/,'').trim(); }
         containers.push({id:containerNum,warehouse:currentWarehouse,containerNum:containerNum,product:product,parts:parts,po:po,eta:eta,status:'pending',updatedAt:'',validFormat:validFormat});
       });
     });
+
+    // ── Dedup: same containerNum in existing batches → reset to pending with new data ──
+    containers.forEach(function(newC){
+      batches.forEach(function(batch){
+        var idx = batch.containers.findIndex(function(c){ return c.containerNum === newC.containerNum; });
+        if (idx !== -1) {
+          // Overwrite with new data, reset to pending
+          batch.containers[idx] = Object.assign({}, newC, {
+            id: batch.containers[idx].id, // keep existing ID
+            status: 'pending',
+            updatedAt: ''
+          });
+          // Also remove from new containers list to avoid adding again
+          newC._merged = true;
+        }
+        // Also un-archive if it was in archivedContainers
+        archivedContainers = archivedContainers.filter(function(a){ return a.containerNum !== newC.containerNum; });
+      });
+    });
+    saveArchivedContainers();
+
+    // Only add containers that weren't merged into existing batches
+    var freshContainers = containers.filter(function(c){ return !c._merged; });
+
     var bid='batch_'+Date.now();
     var bname=document.getElementById('bname').value||'Batch '+(batches.length+1);
-    var nb={id:bid,name:bname,importedAt:new Date().toLocaleDateString('en-US'),archived:false,containers:containers};
-    batches.push(nb);
-    // Use batch name as sheet tab name (sanitized)
-  var sheetName = nb.name.replace(/[\[\]\*\?\/\\:]/g, '-').substring(0, 100);
-  nb.sheetName = sheetName;
-  sheetsPost({action:'createBatch',batch:nb});
+    var sheetName = bname.replace(/[\[\]\*\?\/\\:]/g, '-').substring(0, 100);
+
+    if (freshContainers.length > 0) {
+      var nb={id:bid,name:bname,importedAt:new Date().toLocaleDateString('en-US'),archived:false,containers:freshContainers,sheetName:sheetName};
+      batches.push(nb);
+      sheetsPost({action:'createBatch',batch:nb});
+    }
+
+    // Update merged containers in Sheets
+    containers.filter(function(c){ return c._merged; }).forEach(function(newC){
+      batches.forEach(function(batch){
+        var con = batch.containers.find(function(c){ return c.containerNum === newC.containerNum; });
+        if (con) sheetsPost({action:'updateStatus',batchId:batch.id,containerId:con.id,status:'pending',updatedAt:''});
+      });
+    });
+
     closeModal('upload-modal');
-    renderTabs();
-    showBatch(bid);
+    updateBatchFilterDropdown();
+    renderAll();
   };
   reader.readAsArrayBuffer(pendingFile);
 }
