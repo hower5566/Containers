@@ -96,7 +96,13 @@ main{padding:20px;max-width:1200px;margin:0 auto}
 .ccard{background:var(--sur);padding:16px 20px;border-bottom:1px solid var(--bdr);transition:background .15s}
 .ccard:last-child{border-bottom:none}
 .ccard.done-card{background:#f0fdf4}
-.ccard-top{display:grid;grid-template-columns:170px 1fr 100px 120px 80px;gap:12px;align-items:start;margin-bottom:12px}
+.ccard-top{display:grid;grid-template-columns:170px 1fr 100px 120px 80px 150px;gap:12px;align-items:start;margin-bottom:12px}
+.owner-sel{width:100%;padding:5px 6px;border:1.5px solid var(--bdr);border-radius:6px;font-size:13px;font-weight:600;background:#fff;color:var(--txt);cursor:pointer}
+.owner-sel.empty{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+.owner-sel:focus,.owner-other:focus{outline:none;border-color:var(--accent)}
+.owner-other{width:100%;margin-top:4px;padding:5px 6px;border:1.5px solid var(--accent);border-radius:6px;font-size:13px}
+.owner-warn{font-size:12px;color:#b45309;font-weight:600}
+.btn-arrive:disabled{opacity:.35;cursor:not-allowed}
 .flbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
 .fval{font-size:14px;font-weight:600}
 .fval.cnum{font-family:'Courier New',monospace;font-size:14px;color:var(--navy)}
@@ -368,7 +374,7 @@ function checkAutoArchive() {
           // Move to archived containers list
           var already = archivedContainers.find(function(a){ return a.containerNum === c.containerNum; });
           if (!already) {
-            archivedContainers.push({ containerNum: c.containerNum, completedAt: c.updatedAt, batchName: batch.name });
+            archivedContainers.push({ containerNum: c.containerNum, completedAt: c.updatedAt, batchName: batch.name, owner: c.owner || '' });
           }
           toRemove.push(c.id);
           changed = true;
@@ -392,6 +398,9 @@ function saveArchivedContainers() {
 
 // ── Render everything ──
 function renderAll() {
+  // Don't wipe the "Other" name box while someone is typing in it
+  var ae = document.activeElement;
+  if (ae && ae.classList && ae.classList.contains('owner-other')) return;
   var allview = document.getElementById('allview');
   // Flatten all containers from all non-archived batches
   // Apply batch filter + status filter
@@ -482,6 +491,30 @@ function renderAll() {
   allview.innerHTML = html;
 
   // Bind events
+  allview.querySelectorAll('.owner-sel').forEach(function(sel){
+    sel.addEventListener('change', function(){
+      var id = this.dataset.id, bid = this.dataset.batchid, v = this.value;
+      if (v === '__other') {
+        ownerDraft[id] = true;
+        renderAll();
+        var card = document.getElementById('card-'+id);
+        var inp = card && card.querySelector('.owner-other');
+        if (inp) inp.focus();
+      } else {
+        delete ownerDraft[id];
+        setOwner(bid, id, v);
+      }
+    });
+  });
+  allview.querySelectorAll('.owner-other').forEach(function(inp){
+    inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') this.blur(); });
+    inp.addEventListener('change', function(){
+      var name = this.value.trim();
+      if (!name) delete ownerDraft[this.dataset.id];
+      setOwner(this.dataset.batchid, this.dataset.id, name);
+      setTimeout(renderAll, 50); // re-render once focus has left the box
+    });
+  });
   allview.querySelectorAll('.btn-arrive').forEach(function(btn){
     btn.addEventListener('click', function(){ arriveContainer(this.dataset.batchid, this.dataset.id); });
   });
@@ -501,6 +534,34 @@ function renderAll() {
   });
 }
 
+// ── Owner (person responsible for a container) ──
+var OWNERS = ['Ellis','Travis','Fred','Jayce'];
+var ownerDraft = {}; // containerId -> true while "Other" is chosen but no name saved yet
+
+function ownerHTML(c, batchId) {
+  var o = c.owner ? String(c.owner).trim() : '';
+  var isOther = !!ownerDraft[c.id] || (o !== '' && OWNERS.indexOf(o) === -1);
+  var cur = isOther ? '__other' : o;
+  var attrs = ' data-id="'+escapeHtml(c.id)+'" data-batchid="'+escapeHtml(batchId)+'"';
+  var h = '<select class="owner-sel'+(o?'':' empty')+'"'+attrs+'>';
+  h += '<option value=""'+(cur===''?' selected':'')+'>— Select owner —</option>';
+  OWNERS.forEach(function(n){ h += '<option value="'+n+'"'+(cur===n?' selected':'')+'>'+n+'</option>'; });
+  h += '<option value="__other"'+(cur==='__other'?' selected':'')+'>Other (type in)</option></select>';
+  if (isOther) h += '<input class="owner-other" type="text" maxlength="30" placeholder="Type name, press Enter" value="'+escapeHtml(o)+'"'+attrs+'>';
+  return h;
+}
+
+function setOwner(batchId, cid, name) {
+  var batch = batches.find(function(b){ return b.id===batchId; });
+  if (!batch) return;
+  var con = batch.containers.find(function(c){ return c.id===cid; });
+  if (!con) return;
+  con.owner = name;
+  lastWriteTime = Date.now();
+  sheetsPost({action:'setOwner',batchId:batchId,containerId:cid,owner:name});
+  renderAll();
+}
+
 function escapeHtml(s) {
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
@@ -514,10 +575,13 @@ function cardHTML(c, batchId) {
     '<div><div class="flbl">PO #</div><div class="fval">'+escapeHtml(c.po)+'</div></div>'+
     '<div><div class="flbl">ETA (MEM)</div><div class="fval eta">'+formatETA(c.eta)+'</div></div>'+
     '<div><div class="flbl">Parts</div><div class="fval">'+partsHTML+'</div></div>'+
+    '<div><div class="flbl">Owner</div>'+ownerHTML(c, batchId)+'</div>'+
   '</div>';
+  var hasOwner = !!(c.owner && String(c.owner).trim());
   var bodyHTML = '';
   if (isPending) {
-    bodyHTML = '<div class="pending-row"><button class="btn-arrive" data-id="'+c.id+'" data-batchid="'+batchId+'">Arrived →</button><span class="pending-label">Not yet arrived</span></div>';
+    bodyHTML = '<div class="pending-row"><button class="btn-arrive" data-id="'+c.id+'" data-batchid="'+batchId+'"'+(hasOwner?'':' disabled title="Select an owner first"')+'>Arrived →</button>'+
+      (hasOwner ? '<span class="pending-label">Not yet arrived</span>' : '<span class="owner-warn">⚠️ Select an owner to start</span>')+'</div>';
   } else {
     var timeoutInfo = getTimeoutInfo(c);
     var locked = isBackLocked(c);
@@ -538,9 +602,10 @@ function cardHTML(c, batchId) {
     var prevCls = 'btn-prev'+(locked?' locked':'');
     bodyHTML = '<div class="prog-section">'+stepsHTML+
       '<div class="prog-actions">'+
-        '<button class="'+prevCls+'" data-id="'+c.id+'" data-batchid="'+batchId+'" data-clicks="0"'+(!locked&&si<0?' disabled':'')+'>← Back</button>'+
-        '<button class="'+nextCls+'" data-id="'+c.id+'" data-batchid="'+batchId+'"'+(isCompleted?' disabled':'')+'>'+nextLbl+'</button>'+
+        '<button class="'+prevCls+'" data-id="'+c.id+'" data-batchid="'+batchId+'" data-clicks="0"'+((!locked&&si<0)||!hasOwner?' disabled':'')+'>← Back</button>'+
+        '<button class="'+nextCls+'" data-id="'+c.id+'" data-batchid="'+batchId+'"'+(isCompleted||!hasOwner?' disabled':'')+'>'+nextLbl+'</button>'+
       '</div></div>';
+    if (!hasOwner) bodyHTML += '<div class="owner-warn" style="margin-top:6px">⚠️ Select an owner to continue</div>';
     if (timeoutInfo) bodyHTML += '<div class="timeout-warn">⚠️ '+timeoutInfo.label+' for '+timeoutInfo.mins+' mins — please follow up</div>';
   }
   return '<div class="ccard'+(isCompleted?' done-card':'')+'" id="card-'+c.id+'">'+topHTML+bodyHTML+(c.updatedAt?'<div class="upd-time">Updated '+formatUpdatedAt(c.updatedAt)+'</div>':'')+'</div>';
@@ -556,7 +621,7 @@ function renderArchivePanel() {
   var sorted = archivedContainers.slice().sort(function(a,b){ return new Date(b.completedAt)-new Date(a.completedAt); });
   archList.innerHTML = sorted.map(function(a, idx){
     return '<div class="arch-item">'+
-      '<div><div class="arch-name">'+escapeHtml(a.containerNum)+'</div><div class="arch-meta">'+formatCompletedAt(a.completedAt)+(a.batchName?' · '+escapeHtml(a.batchName):'')+'</div></div>'+
+      '<div><div class="arch-name">'+escapeHtml(a.containerNum)+'</div><div class="arch-meta">'+formatCompletedAt(a.completedAt)+(a.batchName?' · '+escapeHtml(a.batchName):'')+(a.owner?' · '+escapeHtml(a.owner):'')+'</div></div>'+
       '<div class="arch-btns"><button class="arch-delete" data-idx="'+idx+'">✕</button></div>'+
     '</div>';
   }).join('');
@@ -734,6 +799,7 @@ setInterval(function(){  // sync batch list from other devices
           remote.containers.forEach(function(rc){
             var lc = local.containers.find(function(c){ return c.id===rc.id; });
             if (lc && lc.status !== rc.status) { lc.status=rc.status; lc.updatedAt=rc.updatedAt; changed=true; }
+            if (lc && (lc.owner||'') !== (rc.owner||'')) { lc.owner=rc.owner||''; changed=true; }
           });
         } else {
           batches.push(remote); changed=true;
@@ -840,7 +906,8 @@ function importBatch() {
           batch.containers[idx] = Object.assign({}, newC, {
             id: batch.containers[idx].id, // keep existing ID
             status: 'pending',
-            updatedAt: ''
+            updatedAt: '',
+            owner: ''
           });
           // Also remove from new containers list to avoid adding again
           newC._merged = true;
@@ -868,7 +935,10 @@ function importBatch() {
     containers.filter(function(c){ return c._merged; }).forEach(function(newC){
       batches.forEach(function(batch){
         var con = batch.containers.find(function(c){ return c.containerNum === newC.containerNum; });
-        if (con) sheetsPost({action:'updateStatus',batchId:batch.id,containerId:con.id,status:'pending',updatedAt:''});
+        if (con) {
+          sheetsPost({action:'updateStatus',batchId:batch.id,containerId:con.id,status:'pending',updatedAt:''});
+          sheetsPost({action:'setOwner',batchId:batch.id,containerId:con.id,owner:''});
+        }
       });
     });
 
