@@ -524,14 +524,27 @@ function renderAll() {
   allview.querySelectorAll('.btn-prev').forEach(function(btn){
     btn.addEventListener('click', function(){
       if (this.classList.contains('locked')) {
-        var clicks = parseInt(this.dataset.clicks||'0') + 1;
-        this.dataset.clicks = clicks;
-        if (clicks >= 20) { this.classList.remove('locked'); this.disabled = false; this.dataset.clicks = '0'; stepContainer(this.dataset.batchid, this.dataset.id, -1); }
+        // Count lives outside the DOM so periodic re-renders don't reset it
+        var id = this.dataset.id, now = Date.now();
+        var rec = backClicks[id];
+        if (!rec || now - rec.t > BACK_CLICK_WINDOW_MS) rec = backClicks[id] = { n: 0, t: now };
+        rec.n++; rec.t = now;
+        if (rec.n >= BACK_UNLOCK_CLICKS) { delete backClicks[id]; stepContainer(this.dataset.batchid, id, -1); }
+        else this.textContent = backLabel(id);
         return;
       }
       stepContainer(this.dataset.batchid, this.dataset.id, -1);
     });
   });
+}
+
+var BACK_UNLOCK_CLICKS = 20;
+var BACK_CLICK_WINDOW_MS = 5000; // clicks must be this close together
+var backClicks = {};             // containerId -> {n, t}
+function backLabel(id) {
+  var rec = backClicks[id];
+  if (!rec || Date.now() - rec.t > BACK_CLICK_WINDOW_MS) return '← Back 🔒';
+  return '← Back 🔒 ' + (BACK_UNLOCK_CLICKS - rec.n);
 }
 
 // ── Owner (person responsible for a container) ──
@@ -602,7 +615,7 @@ function cardHTML(c, batchId) {
     var prevCls = 'btn-prev'+(locked?' locked':'');
     bodyHTML = '<div class="prog-section">'+stepsHTML+
       '<div class="prog-actions">'+
-        '<button class="'+prevCls+'" data-id="'+c.id+'" data-batchid="'+batchId+'" data-clicks="0"'+((!locked&&si<0)||!hasOwner?' disabled':'')+'>← Back</button>'+
+        '<button class="'+prevCls+'" data-id="'+c.id+'" data-batchid="'+batchId+'" '+((!locked&&si<0)||!hasOwner?' disabled':'')+(locked?' title="Locked: click 20 times quickly to go back"':'')+'>'+(locked?backLabel(c.id):'← Back')+'</button>'+
         '<button class="'+nextCls+'" data-id="'+c.id+'" data-batchid="'+batchId+'"'+(isCompleted||!hasOwner?' disabled':'')+'>'+nextLbl+'</button>'+
       '</div></div>';
     if (!hasOwner) bodyHTML += '<div class="owner-warn" style="margin-top:6px">⚠️ Select an owner to continue</div>';
